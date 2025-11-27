@@ -1,0 +1,41 @@
+.pieChartContainer {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .pieChartCanvas {
+    width: 100%;
+    height: 600px;
+    position: relative;
+  }
+  
+  @media (max-width: 1024px) {
+    .pieChartCanvas {
+      height: 400px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .pieChartCanvas {
+      height: 320px;
+    }
+  }
+  
+  @media (max-width: 420px) {
+    .pieChartCanvas {
+      height: 300px;
+    }
+  
+    .pieChartContainer {
+      padding: 12px;
+      margin: 20px auto;
+    }
+  }
+  

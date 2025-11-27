@@ -1,0 +1,33 @@
+.chartContainer {
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 106, 78, 0.1);
+    height: 500px;
+  }
+  
+  /* 1024px screen */
+  @media (max-width: 1024px) {
+    .chartContainer {
+      height: 480px;
+    }
+  }
+  
+  /* 768px screen */
+  @media (max-width: 768px) {
+    .chartContainer {
+      height: 420px;
+    }
+  }
+  
+  /* 420px screen */
+  @media (max-width: 420px) {
+    .chartContainer {
+      height: 380px;
+      padding: 5px;
+    }
+  }
+  

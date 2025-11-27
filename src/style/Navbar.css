@@ -1,0 +1,148 @@
+/* Navbar Container */
+.navbar {
+    display: flex;
+    justify-content:space-evenly;
+    align-items: center;
+    background: #fff; 
+    padding: 15px 30px;  
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+  
+  /* Logo */
+  .logo img {
+    width: 150px;
+    height: 80px;
+  }
+  .logo{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .logo h1{
+    width: 300px;
+    color: #004581;
+  }
+  
+  /* Middle Navigation Links */
+  .middleNav {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .middleNav li {
+    color: #004581;
+    list-style: none; 
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s ease, transform 0.2s ease;
+  }
+  a{
+    text-decoration: none;
+  }
+  
+  
+  
+  /* Our App Button */
+  .app p {
+    color: #004581;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  /* Responsive Styles */
+.menu-icon {
+  display: none;
+  font-size: 30px;
+  color: #006A4E;
+  cursor: pointer;
+
+}
+
+/* Mobile drawer */
+.drawer {
+  position: fixed;
+  top: 0;
+  left: -100%; /* Change from right to left */
+  width: 70%;
+  height: 100vh;
+  background-color: white;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.2); /* Left side shadow */
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: left 0.3s ease-in-out;
+  z-index: 999;
+}
+
+.drawer.open {
+  left: 0; /* Show from left */
+}
+
+
+.drawer a {
+  color: #006A4E;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .logo img {
+    width: 120px;
+    height: 70px;
+  }
+
+  .middleNav li {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .middleNav, .app {
+    display: none;
+  }
+  .navbar {
+    padding: 10px 10px;
+    gap: 230px;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding: 10px 10px;
+    gap: 130px;
+  }
+
+  .logo img {
+    width: 100px;
+    height: 60px;
+  }
+
+  .drawer a {
+    font-size: 1rem;
+  }
+  
+}
+
+  
+  
+  

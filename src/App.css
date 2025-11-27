@@ -1,0 +1,20 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Poppins", sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+    overflow: auto;
+  }
+
+  .statePage {
+    padding: 20px;
+    background-color: #f5f8f7;
+  }
+  
+  .statePage h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+  }
+  

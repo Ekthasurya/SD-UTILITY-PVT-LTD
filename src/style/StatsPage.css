@@ -1,0 +1,68 @@
+.statePage {
+    padding: 2rem;
+    background-color: #f9f9f9;
+    min-height: 100vh;
+  }
+  
+  .statePage h2 {
+    text-align: center;
+    color: #006A4E;
+    font-size: 2rem;
+    margin-top: 150px;
+    margin-bottom: 2rem;
+    font-weight: bold;
+  }
+  
+  .chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  /* Responsive for screens >= 768px */
+@media (min-width: 768px) {
+    .chart-container {
+      flex-direction: row;
+      justify-content: center;
+      gap: 3rem;
+    }
+  
+    .statePage h2 {
+      font-size: 2.5rem;
+    }
+  }
+  
+  /* Responsive for screens >= 1024px */
+  @media (min-width: 1024px) {
+    .chart-container {
+      gap: 4rem;
+    }
+  
+    .statePage {
+      padding: 4rem;
+    }
+  
+    .statePage h2 {
+      font-size: 3rem;
+      margin-top: 100px;
+    }
+  }
+  
+  /* Responsive for screens <= 420px */
+  @media (max-width: 420px) {
+    .statePage {
+      padding: 1rem;
+    }
+  
+    .statePage h2 {
+      font-size: 1.5rem;
+      margin-top: 100px;
+    }
+  
+    .chart-container {
+      gap: 1.5rem;
+    }
+  }
+  
+  
