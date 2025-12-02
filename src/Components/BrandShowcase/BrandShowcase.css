@@ -1,0 +1,161 @@
+* {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background-color: #f5f5f5;
+        }
+
+        .app-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          padding: 20px;
+        }
+
+        /* --- 1. OUTER SHOWCASE CONTAINER --- */
+        .showcase-wrapper {
+          position: relative;
+          width: 100%;
+          max-width: 1350px;
+          height: 75vh; /* UPDATED: 75vh Height */
+          background-color: transparent; /* REQUIREMENT: White Background */
+          border-radius: 12px;
+          /* box-shadow: 0 10px 30px rgba(0,0,0,0.08);  */
+          padding: 20px 0;
+          overflow: hidden; /* Hides the scrolling tracks */
+          display: flex;
+          flex-direction: column;
+          justify-content: space-evenly; /* Distribute tracks vertically */
+          gap: 10px;
+          /* UPDATED: Border removed */
+        }
+
+        /* --- 2. THE TRACKS --- */
+        .track-container {
+          width: 100%;
+          overflow: hidden;
+          background-color: transparent; /* REQUIREMENT: White Background */
+          position: relative;
+        }
+
+        .track-inner {
+          display: flex;
+          width: max-content; /* Allows content to expand naturally */
+          gap: 40px; /* Space between logos */
+          padding-left: 40px; /* Offset for gap consistency */
+        }
+
+        /* --- 3. LOGO STYLING --- */
+        .logo-card {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px 24px;
+          background: transparent;
+          border: 1px solid #f0f0f0;
+          border-radius: 8px;
+          transition: transform 0.2s ease, border-color 0.2s ease;
+          height: 120px; /* Fixed height for consistency */
+          min-width: 120px; /* Ensure cards aren't too squished */
+        }
+
+        .logo-img {
+          height: 75px; /* Constrain image height */
+          width: auto;  /* Maintain aspect ratio */
+          max-width: 180px; /* Prevent huge logos */
+          object-fit: contain;
+          /* UPDATED: Removed grayscale/opacity for full color */
+          transition: all 0.3s ease;
+        }
+
+        /* Interactive styling */
+        .logo-card:hover {
+          border-color: #ccc;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        /* --- 4. ANIMATION KEYFRAMES --- */
+        
+        /* Note: Because we duplicated content 4 times in JS, 
+           we move -25% (1/4th) to loop seamlessly if using 4 sets, 
+           or keep -50% if using 2 sets. 
+           To be safe with short lists and 4 sets duplication: 
+           Let's move -25% for smoother/faster resets on long tracks? 
+           Actually standard technique with multiple dupes is to move 
+           the length of ONE original set. 
+           
+           Simplified approach: We will stick to the 50% translation 
+           but ensure the list is long enough. 
+        */
+
+        @keyframes scroll-left-to-right {
+          0% { transform: translateX(-50%); }
+          100% { transform: translateX(0); }
+        }
+
+        @keyframes scroll-right-to-left {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+
+        .scroll-ltr {
+          animation: scroll-left-to-right linear infinite;
+        }
+
+        .scroll-rtl {
+          animation: scroll-right-to-left linear infinite;
+        }
+
+        /* Speeds */
+        .speed-normal { animation-duration: 40s; }
+        .speed-slow { animation-duration: 60s; }
+        .speed-fast { animation-duration: 30s; }
+
+        /* --- 5. HOVER INTERACTION --- */
+        /* UPDATED: Removed pause on hover rule entirely */
+
+        /* --- 6. EDGE BLUR EFFECT --- */
+        .fade-overlay {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          width: 150px;
+          z-index: 10;
+          pointer-events: none; 
+        }
+
+        .fade-left {
+          left: 0;
+          background: linear-gradient(to right, #ffffff 15%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .fade-right {
+          right: 0;
+          background: linear-gradient(to left, #ffffff 15%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 768px) {
+          .showcase-wrapper {
+            height: 60vh; /* Slightly smaller on mobile to fit view */
+          }
+          .logo-card {
+            padding: 8px 16px;
+            height: 60px;
+            min-width: 100px;
+          }
+          .logo-img {
+            height: 30px;
+          }
+          .track-inner {
+            gap: 20px;
+          }
+          .fade-overlay {
+            width: 60px;
+          }
+        }

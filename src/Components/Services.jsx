@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Sprout } from 'lucide-react';
 import "../style/Services.css"
 
 const Services = () => {
@@ -32,7 +33,8 @@ const Services = () => {
           <p>Housekeeping, Sanitation & Fumigation</p>
         </div>
         <div className='servies-card'>
-          <img src="https://res.cloudinary.com/dhd5do52g/image/upload/v1743744878/image_2_uyjvwv.png" alt="servies-card" />
+          {/* <img src="https://res.cloudinary.com/dhd5do52g/image/upload/v1743744878/image_2_uyjvwv.png" alt="servies-card" /> */}
+          <Sprout size={48} color="#ef8044ff" strokeWidth={1.75}/>
           <p>Horticulture</p>
         </div>
         <div className='servies-card'>
@@ -124,6 +126,11 @@ const Services = () => {
     <h2>"Integrated Facility Management Companies Are Driven By Management Team Efforts” </h2>
     <p>– Anthony Couse (Ex-JLL CEO – Asia Pacific) "</p>
   </div>
+
+        <div className='servies-card subrata'>
+          <img src="https://res.cloudinary.com/dhd5do52g/image/upload/v1743755043/Picture11_tbz5ds.jpg" alt="servies-card" />
+          <p>Signage Solutions</p>
+        </div>
 </section>
 
     </>

@@ -3,6 +3,7 @@ import "../style/Home.css"
 import { FaLongArrowAltRight } from 'react-icons/fa'
 import { HashLink } from 'react-router-hash-link'
 import ImageSlider from './ImageSlider'
+import BrandShowcase from './BrandShowcase/BrandShowcase'
 
 const Home = () => {
   const thirdParaRef = useRef(null);
@@ -139,6 +140,7 @@ const Home = () => {
           </div>
         </div>
       </section>
+      <BrandShowcase />
       
     </>
 

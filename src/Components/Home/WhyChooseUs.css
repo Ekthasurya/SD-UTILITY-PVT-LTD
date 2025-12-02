@@ -1,0 +1,175 @@
+:root {
+  --bg-white: #ffffff;
+  --bg-card: #f4f4f4; /* Light grey card background */
+  --text-black: #000000;
+  --text-grey: #444444;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.wcu-section {
+  background-color: var(--bg-white);
+  padding: 80px 20px;
+  font-family: var(--font-sans);
+  color: var(--text-black);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+.wcu-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.wcu-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.wcu-title {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  margin: 0 0 16px 0;
+  line-height: 1.1;
+}
+
+.wcu-subtitle {
+  color: var(--text-grey);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Grid Layout System */
+.wcu-grid {
+  display: grid;
+  /* Columns: 2 parts for the first card, 1 part each for the others */
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* General Card Styles */
+.wcu-card {
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden; /* Ensures image corners match card corners */
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+.wcu-card:hover {
+  transform: translateY(-5px);
+}
+
+.wcu-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.wcu-category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-black);
+}
+
+.wcu-card-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0 0 16px 0;
+}
+
+.wcu-desc {
+  color: var(--text-grey);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  flex-grow: 1; /* Pushes the 'Learn' link down if description is short */
+}
+
+.wcu-link {
+  text-decoration: none;
+  color: var(--text-black);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.arrow {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.wcu-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Specific Card Variations --- */
+
+/* 1. Wide Card (The first one) */
+.wide-card {
+  flex-direction: row; /* Layout side-by-side */
+}
+
+.wide-card .wcu-content {
+  width: 50%;
+}
+
+.wide-card .wcu-image-wrapper {
+  width: 50%;
+  height: 100%; /* Full height */
+}
+
+/* 2. Vertical Cards (The 2nd and 3rd) */
+.vertical-card {
+  flex-direction: column; /* Layout stacked */
+  justify-content: space-between;
+}
+
+.vertical-card .wcu-image-wrapper {
+  height: 240px; /* Fixed height for consistency */
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .wcu-grid {
+    grid-template-columns: 1fr; /* Stack everything in 1 column */
+  }
+
+  .wide-card {
+    flex-direction: column; /* Turn wide card into vertical on mobile */
+  }
+
+  .wide-card .wcu-content,
+  .wide-card .wcu-image-wrapper {
+    width: 100%;
+  }
+
+  .wide-card .wcu-image-wrapper {
+    height: 300px;
+  }
+  
+  .wcu-title {
+    font-size: 2.5rem;
+  }
+}
