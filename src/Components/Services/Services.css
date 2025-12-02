@@ -1,0 +1,36 @@
+.about-hero {
+  width: 100%;
+  height: 400px; /* Adjust height as needed */
+  background-image: url('https://plus.unsplash.com/premium_photo-1661295675442-f151fdf7ba52?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDh8fHxlbnwwfHx8fHw%3D');
+  background-size: cover;
+  background-position: center;
+  /* Grayscale filter to match the top image */
+  filter: grayscale(100%); 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Dark overlay to make white text pop slightly more if image is bright */
+.about-hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.2); 
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+}

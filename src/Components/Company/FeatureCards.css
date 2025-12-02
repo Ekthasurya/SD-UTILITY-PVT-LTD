@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --bg-color: #fcfcfc;
+  --text-main: #222222;
+  --text-light: #888888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.features-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 40px;
+  background-color: var(--bg-color);
+  font-family: 'Poppins', sans-serif;
+  width: 100%;
+}
+
+.features-container {
+  display: flex;
+  gap: 50px; /* Space between cards */
+  flex-wrap: wrap; /* Allows stacking on mobile */
+  justify-content: center;
+}
+
+/* Card Styling */
+.feature-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 20px; /* Soft rounded corners */
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 540px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Icon Styling */
+.icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%; /* Perfect circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevents circle from squishing */
+  color: #ffffff; /* Icon color */
+}
+
+/* Text Styling */
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .features-container {
+    flex-direction: column;
+  }
+  
+  .feature-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}

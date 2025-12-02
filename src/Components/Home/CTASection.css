@@ -1,0 +1,127 @@
+:root {
+  --bg-color: #f6f6f6; /* Light grey background */
+  --text-primary: #111111;
+  --text-secondary: #333333;
+  --btn-blue: #0f4c75; /* Deep blue for Contact button */
+  --btn-grey: #e6e6e6; /* Light grey for Explore button */
+  --btn-grey-hover: #d4d4d4;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.cta-section {
+  background-color: var(--bg-color);
+  font-family: var(--font-sans);
+  padding: 80px 20px;
+  min-height: 100vh; /* Adjust as needed */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Typography */
+.cta-content {
+  margin-bottom: 50px;
+  /* Max width helps force the line break naturally if <br> isn't used */
+  max-width: 700px; 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  color: var(--text-primary);
+  margin: 0 0 20px 0;
+  line-height: 1.2;
+}
+
+.cta-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 35px;
+  font-weight: 400;
+}
+
+/* Buttons */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.btn {
+  padding: 12px 32px;
+  border-radius: 6px; /* Slightly rounded corners */
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--btn-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #0a3655;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: var(--btn-grey);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-grey-hover);
+  transform: translateY(-2px);
+}
+
+/* Image Styling */
+.cta-image-wrapper {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 16px; /* Rounded corners for the image */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+}
+
+.cta-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Optional: Set a max-height if you don't want it too tall on huge screens */
+  max-height: 500px; 
+  object-fit: cover;
+  object-position: center 20%; /* Adjusts focus to faces */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .cta-title {
+    font-size: 2.2rem;
+  }
+  
+  .cta-image {
+    height: 300px; /* Force height on mobile */
+  }
+  
+  .cta-section {
+    padding: 60px 20px;
+  }
+}

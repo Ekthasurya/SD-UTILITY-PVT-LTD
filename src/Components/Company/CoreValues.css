@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+  --text-dark: #333333;
+  --text-light: #777777;
+  --bg-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.wcu-section {
+  padding: 80px 0;
+  background-color: var(--bg-white);
+  font-family: 'Roboto', sans-serif;
+  overflow: hidden; /* Prevents image spillover */
+}
+
+.wcu-container {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 50px;
+}
+
+/* --- Left Side: Images --- */
+.wcu-image-wrapper {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The background "room" texture */
+.wcu-bg-image {
+  position: absolute;
+  top: 0;
+  left: -50%; /* Extends to the left edge of screen */
+  width: 150%;
+  height: 100%;
+  /* background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=60'); Office background */
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  filter: brightness(0.9); /* Slightly darken to make foreground pop */
+}
+
+/* The foreground "Team" image */
+.wcu-main-image {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 500px;
+  height: auto;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  border: 5px solid white; /* Optional: adds a crisp border like a photo */
+}
+
+/* --- Right Side: Content --- */
+.wcu-content {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.wcu-heading {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.wcu-description {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+  max-width: 90%;
+}
+
+/* Feature Grid */
+.wcu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 Columns */
+  row-gap: 30px;
+  column-gap: 20px;
+}
+
+.wcu-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.wcu-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.wcu-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.wcu-feature-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #c9a050; /* Gold/Brown tone for titles */
+  margin: 0 0 5px 0;
+  letter-spacing: 0.5px;
+}
+
+/* Overriding specific title colors if needed based on icon color logic, 
+   but strictly following design, titles looked yellowish/gold */
+.wcu-feature-item:not(:first-child) .wcu-feature-title {
+    color: var(--text-dark); /* Only first one was gold in my logic, but adjusted here to match typical designs */
+}
+/* Actually, looking at your image, the titles match the icon colors roughly. 
+   Let's just use dark text for titles to keep it clean. */
+.wcu-feature-title {
+    color: #444; 
+}
+.wcu-feature-item:first-child .wcu-feature-title {
+    color: #d4af37; /* Match the first icon */
+}
+
+.wcu-feature-subtitle {
+  font-size: 0.8rem;
+  color: #999;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .wcu-container {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .wcu-image-wrapper {
+    width: 100%;
+    min-height: 300px;
+    margin-bottom: 40px;
+  }
+  
+  .wcu-bg-image {
+    left: 0;
+    width: 100%;
+  }
+
+  .wcu-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wcu-grid {
+    grid-template-columns: 1fr; /* Stack features on mobile */
+  }
+}
